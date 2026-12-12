@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "window_minutes": 5,
+  "events": 12000,
+  "windows": 720,
+  "test_windows": 144,
+  "test_anomalies": 20,
+  "users_by_split": {
+    "test": 12,
+    "train": 39,
+    "validation": 9
+  },
+  "windows_by_split": {
+    "test": 144,
+    "train": 468,
+    "validation": 108
+  },
+  "best_validation_model": "isolation_forest"
+}

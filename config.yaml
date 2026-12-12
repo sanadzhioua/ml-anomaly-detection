@@ -1,0 +1,44 @@
+seed: 42
+
+data:
+  n_events: 12000
+  anomaly_ratio: 0.18
+  users: 60
+  time_span_hours: 24
+  format: parquet
+
+features:
+  window_minutes: 5
+  temporal:
+    window_sizes: [60, 300]
+  sequential:
+    ngram_range: [2, 3]
+    max_features: 96
+    sequence_length: 24
+  graph:
+    max_nodes: 10000
+
+models:
+  isolation_forest:
+    n_estimators: 150
+    n_jobs: 1
+  lstm_ae:
+    hidden_dim: 24
+    latent_dim: 12
+    num_layers: 1
+    dropout: 0.0
+    batch_size: 64
+    epochs: 12
+    early_stopping_patience: 4
+    device: cpu
+  gmm:
+    n_components: 4
+    covariance_type: diag
+    n_init: 2
+
+training:
+  test_size: 0.20
+  val_size: 0.15
+
+evaluation:
+  precision_at_k: [20]

@@ -1,0 +1,37 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: make setup
+      - run: make lint
+      - name: Test with coverage
+        run: python -m pytest --cov=src --cov-report=term-missing
+      - name: Run demo from the installed CLI
+        run: |
+          sysmon-anomaly generate --output data/raw/sysmon.parquet
+          sysmon-anomaly run --config config.yaml --data data/raw --output results/ci
+      - run: make docs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: demo-report
+          path: |
+            results/ci/model_comparison.csv
+            results/ci/predictions.csv
+            results/ci/summary.json

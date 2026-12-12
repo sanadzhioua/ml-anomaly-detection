@@ -1,0 +1,32 @@
+site_name: Sysmon anomaly detection
+site_description: Window-level anomaly detection on synthetic Sysmon-like events
+theme:
+  name: material
+markdown_extensions:
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          options:
+            show_source: false
+            show_root_heading: true
+nav:
+  - Home: index.md
+  - Results: results.md
+  - Architecture: architecture.md
+  - CLI: cli.md
+  - API:
+      - Data: api/data.md
+      - Features: api/features.md
+      - Models: api/models.md
+      - Evaluation: api/evaluation.md
+      - Pipeline: api/pipeline.md
+  - Contributing: contributing.md

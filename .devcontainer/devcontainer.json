@@ -1,0 +1,5 @@
+{
+  "name": "Sysmon anomaly detection",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
+  "postCreateCommand": "python -m pip install -r requirements-lock.txt && python -m pip install --no-deps --no-build-isolation -e ."
+}
